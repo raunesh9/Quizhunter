@@ -13,7 +13,7 @@ To build the Mac app from source, run `npm run desktop:package`. The `.app` is c
 1. Choose **Try a sample lesson** to explore without an API key.
 2. Upload one or several `.pptx` or `.pdf` files. You can add more later with **Add PowerPoints / PDFs**.
 3. Select **Connect AI** and enter an OpenAI API key with access to GPT-5.4. API usage is billed separately.
-4. Choose a slide, learning level, and explanation style. Generate detailed lessons, flashcards, or a practice quiz. The **Ask** tab answers independent questions about the selected slide.
+4. Choose a learning level and click **Build complete study pack**. The dedicated study agent explains every slide in detail, makes 2–4 flashcards and 1–2 quiz questions per substantive slide, and checks the source references. You can also generate each type separately. The **Ask** tab answers independent questions about the selected slide.
 5. Export flashcards as TSV for Quizlet/Anki, explanations as Markdown, or save the whole collection as a study-pack JSON file.
 
 Multiple decks retain their filenames and original slide numbers. Study-slide numbers are unique across the collection. The reader follows PowerPoint presentation order, including decks whose internal XML filenames are out of order.
@@ -37,6 +37,14 @@ npm run test:desktop
 ```
 
 Hosting uses Cloudflare Workers.
+
+## Dedicated study agent
+
+The agent runs one slide at a time and saves each validated lesson, flashcard set, and quiz together. A coverage list shows every source slide, its completion state, and any error. Blank slides, dividers, and unreadable material receive an explanation with a specific limitation instead of fabricated questions.
+
+Stop pauses the run; Continue processes only unfinished slides. If one slide fails validation, the agent keeps it pending and tries the next slide. Authentication and billing errors pause immediately, and three consecutive failures pause the run. Save a study pack before closing the app to preserve completed work. Keep the app open while generation runs. Adding more decks preserves your existing material and checkpoints.
+
+The workflow is implemented in `lib/study/agent.ts`, teaching instructions in `lib/study/prompts.ts`, and strict output checks in `lib/study/schemas.ts`. It uses the existing OpenAI Responses integration with [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs). No separate service installation is needed.
 
 ## How the tutor works
 
