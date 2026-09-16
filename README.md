@@ -1,6 +1,12 @@
 # Quizhunter
 
-A private study app for understanding PowerPoints and practicing what you learn.
+A Mac desktop app and private web app for understanding PowerPoints and practicing what you learn.
+
+## Mac application
+
+Open **Quizhunter** from your Applications folder. It includes its own runtime and starts its own private local server; Node.js and a terminal are not needed to run the packaged app. Only AI generation requires internet access.
+
+To build the Mac app from source, run `npm run desktop:package`. The `.app` is created under `release/`. The renderer runs sandboxed with Node integration disabled. Source decks and API keys stay in memory for the app session; save a study pack before quitting.
 
 ## Using the app
 
@@ -26,6 +32,7 @@ Open the Local URL printed by the server (normally http://localhost:5173).
 ```sh
 npx tsc --noEmit
 npm run build
+npm run test:desktop
 ```
 
 Hosting uses Cloudflare Workers.
