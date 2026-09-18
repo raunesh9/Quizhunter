@@ -43,3 +43,5 @@ next-env.d.ts
 *.tsbuildinfo
 /.desktop-stage/
 /release/
+/public/pdfjs/
+/.local-ai/
