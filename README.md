@@ -116,3 +116,14 @@ Official implementation references: [Responses structured outputs](https://devel
 - Ask-tab questions are independent, not a multi-turn conversation. That tutor uses the selected slide and a deck outline; flashcards and quizzes cover the entire collection.
 - Generated content can be wrong. Cross-check important details with the source.
 - Quizlet export is import-ready text, not automatic creation in a Quizlet account. Anki export is TSV, not an `.apkg` package.
+
+## Development checks
+
+Run `npm run test:study` and `npm run test:desktop` for the study workflow, parser,
+exports, local provider, library, navigation, and desktop serving checks. Model
+responses are mocked in automated tests. Run `npx tsc --noEmit` and `npm run build`
+to validate types and produce the web bundle.
+
+PDF.js assets are generated from the installed parser by `npm run setup:pdf`.
+Installation, development, and production builds run this step automatically;
+the generated worker and supporting files do not need to be committed.

@@ -45,3 +45,4 @@ next-env.d.ts
 /release/
 /public/pdfjs/
 /.local-ai/
+/public/pdf.worker.min.mjs
